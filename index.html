@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showdown: rock, paper, scissors</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!-- The three icons, drawn once and used with <use href="#icon-rock"> wherever they are needed. -->
+  <svg class="defs" aria-hidden="true">
+    <symbol id="icon-rock" viewBox="0 0 64 64">
+      <path d="M12 40c-3-9 2-21 13-25 10-4 23-1 28 9 5 11 0 24-12 27-11 3-25-1-29-11z" fill="currentColor"/>
+      <path d="M24 24l7 6-3 9M41 22l-4 9 8 7" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 26c3-4 8-6 12-6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-paper" viewBox="0 0 64 64">
+      <path d="M16 7h24l11 11v39H16z" fill="currentColor"/>
+      <path d="M40 7v11h11" fill="#fff" fill-opacity=".45"/>
+      <path d="M22 28h22M22 35h22M22 42h15" stroke="#fff" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-scissors" viewBox="0 0 64 64">
+      <path d="M26 38L46 6M38 38L18 6" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="21" cy="47" r="8" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="43" cy="47" r="8" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="32" cy="24" r="3" fill="#fff" fill-opacity=".8"/>
+    </symbol>
+    <symbol id="icon-unknown" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="6 6"/>
+      <text x="32" y="42" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle"
+        fill="currentColor">?</text>
+    </symbol>
+  </svg>
+
+  <main class="table">
+    <header class="top">
+      <h1>Showdown</h1>
+      <p>Rock, paper, scissors against the computer. First to 3 round wins takes the match.</p>
+    </header>
+
+    <section class="board" aria-label="Score">
+      <div class="side">
+        <span class="who">You</span>
+        <strong id="you-score" class="score">0</strong>
+        <span id="you-pips" class="pips"></span>
+      </div>
+      <div class="middle">
+        <span id="round-label">Round 1</span>
+        <span id="draws-label" class="draws">0 draws</span>
+      </div>
+      <div class="side">
+        <span class="who">Computer</span>
+        <strong id="cpu-score" class="score">0</strong>
+        <span id="cpu-pips" class="pips"></span>
+      </div>
+    </section>
+
+    <section class="arena" aria-live="polite">
+      <figure id="you-hand" class="hand"><svg><use href="#icon-unknown"/></svg><figcaption>You</figcaption></figure>
+      <span class="vs">vs</span>
+      <figure id="cpu-hand" class="hand"><svg><use href="#icon-unknown"/></svg><figcaption>Computer</figcaption></figure>
+    </section>
+    <p id="line" class="line">Choose your move. You can also press R, P or S.</p>
+
+    <section class="moves" aria-label="Your move">
+      <button class="move rock" data-move="rock" type="button"><svg><use href="#icon-rock"/></svg>Rock <kbd>R</kbd></button>
+      <button class="move paper" data-move="paper" type="button"><svg><use href="#icon-paper"/></svg>Paper <kbd>P</kbd></button>
+      <button class="move scissors" data-move="scissors" type="button"><svg><use href="#icon-scissors"/></svg>Scissors <kbd>S</kbd></button>
+    </section>
+
+    <div class="options">
+      <label>Computer plays
+        <select id="mode">
+          <option value="random">at random</option>
+          <option value="clever">cleverly (it learns your habits)</option>
+        </select>
+      </label>
+      <button id="new-match" class="text-button" type="button">New match</button>
+    </div>
+
+    <ol id="history" class="history" aria-label="Rounds so far"></ol>
+  </main>
+
+  <dialog id="result" class="result">
+    <p id="result-kicker" class="kicker">Round 1</p>
+    <h2 id="result-title">You win the round</h2>
+    <div class="result-hands">
+      <svg id="result-you"><use href="#icon-rock"/></svg>
+      <span>vs</span>
+      <svg id="result-cpu"><use href="#icon-scissors"/></svg>
+    </div>
+    <p id="result-text">Rock crushes scissors.</p>
+    <form method="dialog"><button id="result-close" value="next">Next round</button></form>
+  </dialog>
+
+  <p id="todo-note" class="todo-note" hidden></p>
+</body>
+</html>

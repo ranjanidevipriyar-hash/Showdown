@@ -1,0 +1,11 @@
+{
+  "name": "showdown",
+  "version": "1.0.0",
+  "description": "Rock, paper, scissors in the browser, against a computer that plays at random or learns your habits. Drawn icons, a count-in, a result window after every round and a first-to-3 match score.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "check": "node check.mjs"
+  }
+}
