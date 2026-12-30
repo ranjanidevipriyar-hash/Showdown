@@ -4,9 +4,9 @@ Rock, paper, scissors in the browser, against a computer that plays at random or
 
 **Built for:** Workora Game Development, Task 2 (Rock Paper Scissors Game)
 
-**Play it:** YOUR GITHUB PAGES LINK WILL BE ADDED HERE
+**Play it:**  https://ranjanidevipriyar-hash.github.io/Showdown/
 
-![Showdown in a browser](screenshot.png)
+
 
 ## What it does
 
